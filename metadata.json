@@ -1,0 +1,6 @@
+{
+  "name": "雙組計時器",
+  "description": "提供兩組獨立操作的比賽計時器",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
