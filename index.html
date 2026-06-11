@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雙組競賽計時器</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #020617;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(220,100%,10%,0.2) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(215,90%,12%,0.1) 0, transparent 50%);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col items-center justify-center p-4 md:p-8">
+
+    <div class="w-full max-w-4xl flex flex-col items-center">
+        <!-- Header -->
+        <header class="text-center mb-10 mt-4">
+            <h1 class="text-3xl md:text-4xl font-bold tracking-[0.2em] bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent uppercase select-none">
+                雙組競賽計時器
+            </h1>
+            <p class="text-slate-400 text-sm mt-2 tracking-widest select-none">適合各種賽事、辯論、桌遊與競賽的雙組計時工具</p>
+        </header>
+
+        <!-- Timer Grid -->
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+            
+            <!-- Team 1 Timer (Blue) -->
+            <section class="relative flex flex-col bg-slate-900/50 backdrop-blur-md border border-slate-800/80 rounded-3xl p-8 shadow-xl shadow-slate-950/50 transition-all duration-300 hover:border-slate-700/80 hover:shadow-2xl hover:shadow-blue-500/5" id="team-1-card">
+                <!-- Status Badge -->
+                <div class="absolute top-6 right-6">
+                    <span id="team-1-status" class="px-3.5 py-1 bg-blue-500/10 text-blue-400 text-sm font-semibold rounded-full border border-blue-500/20 tracking-wider transition-all duration-300 select-none">
+                        停止
+                    </span>
+                </div>
+                
+                <!-- Team Name -->
+                <div class="mb-4">
+                    <h2 class="text-2xl font-semibold tracking-wide text-slate-200 select-none" contenteditable="true" spellcheck="false" title="點擊可修改隊名">第一組</h2>
+                </div>
+
+                <!-- Time Display -->
+                <div class="flex-grow flex items-center justify-center my-8 select-none">
+                    <div id="team-1-time" class="text-[90px] font-mono font-medium tracking-normal leading-none text-white transition-all duration-300 drop-shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                        00:00
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="grid grid-cols-3 gap-3 mt-6">
+                    <button id="team-1-start" class="group flex flex-col items-center justify-center bg-blue-600 hover:bg-blue-500 active:scale-95 py-3 rounded-2xl transition-all duration-200 shadow-lg shadow-blue-900/20 text-white font-semibold">
+                        <i data-lucide="play" class="w-6 h-6 mb-1 opacity-90 transition-transform group-hover:scale-110"></i>
+                        <span class="text-xs tracking-widest font-bold opacity-80">開始</span>
+                    </button>
+                    <button id="team-1-pause" class="group flex flex-col items-center justify-center bg-slate-800 hover:bg-slate-700 active:scale-95 py-3 rounded-2xl transition-all duration-200 text-slate-300 font-semibold">
+                        <i data-lucide="pause" class="w-6 h-6 mb-1 opacity-90 transition-transform group-hover:scale-110"></i>
+                        <span class="text-xs tracking-widest font-bold opacity-80">暫停</span>
+                    </button>
+                    <button id="team-1-reset" class="group flex flex-col items-center justify-center bg-slate-800 hover:bg-slate-700 active:scale-95 py-3 rounded-2xl transition-all duration-200 text-slate-400 hover:text-red-400 font-semibold">
+                        <i data-lucide="rotate-ccw" class="w-6 h-6 mb-1 opacity-90 transition-transform group-hover:rotate-45"></i>
+                        <span class="text-xs tracking-widest font-bold opacity-80">重設</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Team 2 Timer (Emerald) -->
+            <section class="relative flex flex-col bg-slate-900/50 backdrop-blur-md border border-slate-800/80 rounded-3xl p-8 shadow-xl shadow-slate-950/50 transition-all duration-300 hover:border-slate-700/80 hover:shadow-2xl hover:shadow-emerald-500/5" id="team-2-card">
+                <!-- Status Badge -->
+                <div class="absolute top-6 right-6">
+                    <span id="team-2-status" class="px-3.5 py-1 bg-emerald-500/10 text-emerald-400 text-sm font-semibold rounded-full border border-emerald-500/20 tracking-wider transition-all duration-300 select-none">
+                        停止
+                    </span>
+                </div>
+                
+                <!-- Team Name -->
+                <div class="mb-4">
+                    <h2 class="text-2xl font-semibold tracking-wide text-slate-200 select-none" contenteditable="true" spellcheck="false" title="點擊可修改隊名">第二組</h2>
+                </div>
+
+                <!-- Time Display -->
+                <div class="flex-grow flex items-center justify-center my-8 select-none">
+                    <div id="team-2-time" class="text-[90px] font-mono font-medium tracking-normal leading-none text-white transition-all duration-300 drop-shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                        00:00
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="grid grid-cols-3 gap-3 mt-6">
+                    <button id="team-2-start" class="group flex flex-col items-center justify-center bg-emerald-600 hover:bg-emerald-500 active:scale-95 py-3 rounded-2xl transition-all duration-200 shadow-lg shadow-emerald-900/20 text-white font-semibold">
+                        <i data-lucide="play" class="w-6 h-6 mb-1 opacity-90 transition-transform group-hover:scale-110"></i>
+                        <span class="text-xs tracking-widest font-bold opacity-80">開始</span>
+                    </button>
+                    <button id="team-2-pause" class="group flex flex-col items-center justify-center bg-slate-800 hover:bg-slate-700 active:scale-95 py-3 rounded-2xl transition-all duration-200 text-slate-300 font-semibold">
+                        <i data-lucide="pause" class="w-6 h-6 mb-1 opacity-90 transition-transform group-hover:scale-110"></i>
+                        <span class="text-xs tracking-widest font-bold opacity-80">暫停</span>
+                    </button>
+                    <button id="team-2-reset" class="group flex flex-col items-center justify-center bg-slate-800 hover:bg-slate-700 active:scale-95 py-3 rounded-2xl transition-all duration-200 text-slate-400 hover:text-red-400 font-semibold">
+                        <i data-lucide="rotate-ccw" class="w-6 h-6 mb-1 opacity-90 transition-transform group-hover:rotate-45"></i>
+                        <span class="text-xs tracking-widest font-bold opacity-80">重設</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Shortcut info -->
+        <footer class="mt-12 text-slate-500 text-xs text-center leading-relaxed select-none">
+            <p>提示：點擊隊伍名稱可以<b>直接編輯隊伍名稱</b>。</p>
+            <p class="mt-1">本程式不需要架設伺服器，直接在瀏覽器中點擊兩下開啟此 <code>index.html</code> 檔案即可使用。</p>
+        </footer>
+    </div>
+
+    <!-- Timer Logic JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        function setupTimer(id, accentColorHex) {
+            let seconds = 0;
+            let intervalId = null;
+            let state = 'stopped'; // stopped, running, paused
+
+            const timeEl = document.getElementById(`team-${id}-time`);
+            const statusEl = document.getElementById(`team-${id}-status`);
+            const cardEl = document.getElementById(`team-${id}-card`);
+            const startBtn = document.getElementById(`team-${id}-start`);
+            const pauseBtn = document.getElementById(`team-${id}-pause`);
+            const resetBtn = document.getElementById(`team-${id}-reset`);
+
+            function formatTime(totalSeconds) {
+                const minutes = Math.floor(totalSeconds / 60);
+                const secs = totalSeconds % 60;
+                return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+
+            function updateUI() {
+                timeEl.textContent = formatTime(seconds);
+                
+                if (state === 'running') {
+                    statusEl.textContent = '計時中';
+                    statusEl.className = `px-3.5 py-1 bg-${id === 1 ? 'blue' : 'emerald'}-500/20 text-${id === 1 ? 'blue' : 'emerald'}-300 text-sm font-semibold rounded-full border border-${id === 1 ? 'blue' : 'emerald'}-500/30 tracking-wider transition-all duration-300 select-none animate-pulse`;
+                    cardEl.style.boxShadow = `0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 0 25px 5px ${accentColorHex}1A`;
+                } else if (state === 'paused') {
+                    statusEl.textContent = '暫停';
+                    statusEl.className = `px-3.5 py-1 bg-amber-500/10 text-amber-400 text-sm font-semibold rounded-full border border-amber-500/20 tracking-wider transition-all duration-300 select-none`;
+                    cardEl.style.boxShadow = '0 20px 25px -5px rgba(0, 0, 0, 0.5)';
+                } else {
+                    statusEl.textContent = '停止';
+                    statusEl.className = `px-3.5 py-1 bg-slate-500/10 text-slate-400 text-sm font-semibold rounded-full border border-slate-500/20 tracking-wider transition-all duration-300 select-none`;
+                    cardEl.style.boxShadow = '0 20px 25px -5px rgba(0, 0, 0, 0.5)';
+                }
+            }
+
+            startBtn.addEventListener('click', () => {
+                if (state === 'running') return;
+                state = 'running';
+                updateUI();
+                intervalId = setInterval(() => {
+                    seconds++;
+                    updateUI();
+                }, 1000);
+            });
+
+            pauseBtn.addEventListener('click', () => {
+                if (state !== 'running') return;
+                clearInterval(intervalId);
+                intervalId = null;
+                state = 'paused';
+                updateUI();
+            });
+
+            resetBtn.addEventListener('click', () => {
+                clearInterval(intervalId);
+                intervalId = null;
+                seconds = 0;
+                state = 'stopped';
+                updateUI();
+            });
+        }
+
+        // Initialize both timers
+        setupTimer(1, '#3b82f6'); // Blue accent
+        setupTimer(2, '#10b981'); // Emerald accent
+    </script>
+</body>
+</html>

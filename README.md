@@ -1,20 +1,48 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 雙組競賽計時器 (Two-Timer)
 
-# Run and deploy your AI Studio app
+本專案是一個簡潔、美觀且直覺的**雙組競賽計時器**，特別適合用於隊伍競賽、辯論會、桌遊桌競、演講比賽等需要兩組獨立計時的場合。
 
-This contains everything you need to run your app locally.
+原專案為 Google AI Studio 產出的 Next.js 應用程式，現已另外改寫並整合為**一般網頁即可直接執行的單一 HTML 檔案**，方便使用者在任何無網路或無開發環境（如 Node.js）的電腦上，只需點擊兩下即可直接開啟並使用。
 
-View your app in AI Studio: https://ai.studio/apps/fbe870eb-a3aa-4be3-abbc-0a536dcf0055
+---
 
-## Run Locally
+## 🌟 特色功能
 
-**Prerequisites:**  Node.js
+1. **雙組獨立計時**：兩組計時器可獨立進行開始、暫停及重設，互不干擾。
+2. **即時編輯隊名**：直接點擊隊伍名稱（例如：「第一組」），即可在網頁上直接修改為您的隊伍或選手名稱。
+3. **優雅現代的介面設計**：採用深色模式（Dark Mode）、玻璃擬態（Glassmorphism）、漸層霓虹發光效果以及流暢的微交互動畫。
+4. **極簡便攜**：單一 HTML 檔案，無須安裝 Node.js，無須架設伺服器。
+5. **響應式佈局**：在手機、平板與電腦螢幕上皆能完美顯示。
 
+---
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🚀 執行方式
+
+### 方式一：直接在瀏覽器開啟（推薦，免安裝）
+
+這是最簡單、快速的使用方式：
+1. 下載或找到專案根目錄下的 [`index.html`](index.html)。
+2. 在 `index.html` 檔案上**按滑鼠左鍵兩下**，即可在您電腦的瀏覽器中開啟並開始使用！
+
+---
+
+### 方式二：運行 Next.js 本地開發伺服器
+
+如果您是開發者，想運行原本的 Next.js 專案並進行二次開發：
+
+#### 前提條件
+* 電腦已安裝 [Node.js](https://nodejs.org/)
+
+#### 操作步驟
+1. **安裝依賴套件**：
+   ```bash
+   npm install
+   ```
+2. **設定環境變數**（如果需要）：
+   將 `.env.example` 複製並重新命名為 `.env.local`。
+3. **啟動開發伺服器**：
+   ```bash
+   npm run dev
+   ```
+4. **瀏覽網頁**：
+   開啟瀏覽器並訪問 [http://localhost:3000](http://localhost:3000)。
